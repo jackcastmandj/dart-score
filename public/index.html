@@ -2,7 +2,7 @@
 <html lang="th">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dart Night</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
 <body>
-<header><div class="brand"><span class="logo" aria-hidden="true">◎</span> DART<span>NIGHT</span></div><div class="mode">● &nbsp; 301 ONLINE</div></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">◎</span> DART<span>NIGHT</span></div><div class="mode" id="game-mode">● &nbsp; 201 ONLINE</div></header>
 <main>
 <section class="arena" id="entry" hidden>
 <div class="arena-head"><div><p class="eyebrow">SCORE ENTRY</p><h1>บันทึกแต้ม</h1></div><button id="copy">คัดลอกลิงก์</button></div>
@@ -27,7 +27,7 @@
 <div id="players"></div><p id="turn" aria-live="polite"></p><button id="restart" class="primary" hidden>เล่นอีกครั้ง</button><button id="leave">กลับหน้าห้อง</button>
 </section>
 <p id="status" role="status" hidden></p>
-<section class="panel rules"><p class="eyebrow">STRAIGHT OUT</p><h2>กติกา 301</h2><p>คนละ 3 ดอกต่อเทิร์น บันทึกทีละดอก ใครลดคะแนนเหลือ 0 พอดีก่อนชนะ ถ้าติดลบ คะแนนจะกลับไปเท่าตอนเริ่มเทิร์นและสลับตาทันที</p><p id="history" hidden></p></section>
+<section class="panel rules"><p class="eyebrow">STRAIGHT OUT</p><h2 id="rules-title">กติกา 201</h2><p>คนละ <span id="rules-darts">2</span> ดอกต่อเทิร์น บันทึกทีละดอก ใครลดคะแนนเหลือ 0 พอดีก่อนชนะ ถ้าติดลบ คะแนนจะกลับไปเท่าตอนเริ่มเทิร์นและสลับตาทันที</p><p id="history" hidden></p></section>
 </aside>
 </main>
 </body></html>

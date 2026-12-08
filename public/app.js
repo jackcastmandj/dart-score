@@ -36,9 +36,15 @@ function render() {
   $('restart').disabled = pending;
   renderKeypad();
   if (!state) {
+    $('rules-title').textContent = 'กติกา 201';
+    $('rules-darts').textContent = '2';
+    $('game-mode').textContent = '● 201 ONLINE';
     $('history').hidden = true;
     return;
   }
+  $('rules-title').textContent = state.dartsPerTurn ? 'กติกา 201' : 'กติกา 301';
+  $('rules-darts').textContent = state.dartsPerTurn ?? 3;
+  $('game-mode').textContent = state.dartsPerTurn ? '● 201 ONLINE' : '● 301 ONLINE';
   $('room').textContent = 'ห้อง ' + state.code;
   $('players').replaceChildren(...state.scores.map((score,seat)=>{
     const row = document.createElement('div');
@@ -53,7 +59,7 @@ function render() {
   }));
   const message = state.winner !== null ? state.players[state.winner]+' ชนะ!' :
     state.players.length < 2 ? 'รอเพื่อนเข้าห้อง' :
-    (canRecord() ? 'ตาคุณ' : 'ตา '+state.players[state.turn])+' · เหลือ '+(3-state.darts)+' ดอก';
+    (canRecord() ? 'ตาคุณ' : 'ตา '+state.players[state.turn])+' · เหลือ '+((state.dartsPerTurn ?? 3)-state.darts)+' ดอก';
   if ($('turn').textContent !== message) $('turn').textContent = message;
   $('restart').hidden = state.winner === null;
   const latest = state.history[0];
