@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dart Night</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">◎</span> DART<span>NIGHT</span></div><div class="mode">● &nbsp; 301 ONLINE</div></header>
+<main>
+<section class="arena" id="entry" hidden>
+<div class="arena-head"><div><p class="eyebrow">SCORE ENTRY</p><h1>บันทึกแต้ม</h1></div><button id="copy">คัดลอกลิงก์</button></div>
+<div class="score-entry">
+<fieldset id="keypad" disabled>
+<legend>ผลของลูกดอก 1 ดอก</legend>
+<div class="multipliers" aria-label="ตัวคูณ"><button data-mode="single" aria-pressed="true">×1</button><button data-mode="double" aria-pressed="false">×2</button><button data-mode="triple" aria-pressed="false">×3</button></div>
+<div id="numbers" class="numbers"></div>
+<div class="special"><button data-shot="miss" data-number="0">พลาด · 0</button><button data-shot="bull" data-number="25">วงนอก · 25</button><button data-shot="bull" data-number="50">Bull · 50</button></div>
+<button class="primary" id="record" disabled>เลือกแต้มก่อนบันทึก</button>
+</fieldset>
+</div>
+<div class="arena-footer" id="hint"></div>
+</section>
+<aside>
+<section class="panel" id="lobby">
+<p class="eyebrow">MULTIPLAYER</p><h1>นับแต้มปาเป้า</h1><p class="muted">ปาเป้าจริง แล้วบันทึกแต้มจากมือถือของแต่ละคน สร้างห้องแล้วส่งลิงก์ให้เพื่อนเข้าร่วม</p>
+<form id="form"><label for="name">ชื่อผู้เล่น</label><input id="name" maxlength="20" required placeholder="ชื่อของคุณ" autocomplete="nickname"><button class="primary" name="create">สร้างห้อง</button><label for="code">รหัสห้อง</label><input id="code" maxlength="10" placeholder="รหัส 10 ตัว" autocapitalize="characters" autocomplete="off"><button name="join">เข้าห้อง</button></form>
+</section>
+<section class="panel" id="match" hidden>
+<p class="eyebrow">SCOREBOARD</p><h2>คะแนนคงเหลือ</h2><p class="muted" id="room"></p>
+<div id="players"></div><p id="turn" aria-live="polite"></p><button id="restart" class="primary" hidden>เล่นอีกครั้ง</button><button id="leave">กลับหน้าห้อง</button>
+</section>
+<p id="status" role="status" hidden></p>
+<section class="panel rules"><p class="eyebrow">STRAIGHT OUT</p><h2>กติกา 301</h2><p>คนละ 3 ดอกต่อเทิร์น บันทึกทีละดอก ใครลดคะแนนเหลือ 0 พอดีก่อนชนะ ถ้าติดลบ คะแนนจะกลับไปเท่าตอนเริ่มเทิร์นและสลับตาทันที</p><p id="history" hidden></p></section>
+</aside>
+</main>
+</body></html>
