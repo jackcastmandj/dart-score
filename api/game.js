@@ -33,7 +33,7 @@ function save(key, before, state) {
   return before == null ? redis(['SET',key,after,'EX',ttl,'NX']) : redis(['EVAL',change,1,key,before,after,ttl]);
 }
 function reset(state, turn) {
-  Object.assign(state, {scores:[301,301], turn, darts:0, start:301, winner:null, history:[]});
+  Object.assign(state, {scores:[201,201], turn, darts:0, dartsPerTurn:2, start:201, winner:null, history:[]});
 }
 async function game(request) {
   if (request.method !== 'POST') return error('ใช้ POST',405);
@@ -81,7 +81,7 @@ async function game(request) {
       state.scores[seat] = bust ? state.start : remaining;
       state.darts++;
       if (remaining === 0) state.winner = seat;
-      else if (bust || state.darts === 3) {
+      else if (bust || state.darts >= (state.dartsPerTurn ?? 3)) {
         state.turn = 1-seat;
         state.darts = 0;
         state.start = state.scores[state.turn];
@@ -98,4 +98,3 @@ export default {
     catch (err) { console.error(err.message); return error('เชื่อมต่อระบบห้องไม่ได้',503); }
   }
 };
-
